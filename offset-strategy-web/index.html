@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アメリカ防衛戦略「オフセット戦略」の歴史 | U.S. Offset Strategy Archive</title>
+  <meta name="description" content="1950年代の第1次オフセット戦略（核抑止）から、1970〜80年代の第2次（精密誘導・ステルス・ISR）、そして2014年〜現在の第3次（AI・自律システム・人間-機械協調）まで、米国のオフセット戦略70年の歴史を画像とインタラクティブ図解で解説。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- スクロール進捗バー -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- スティッキー・コマンドヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-en">U.S. OFFSET STRATEGY ARCHIVE</span>
+          <span class="brand-jp">米国オフセット戦略史</span>
+        </span>
+      </a>
+
+      <div id="era-indicator" class="era-indicator" data-era="overview" aria-live="polite">
+        <span id="era-indicator-dot" class="era-dot"></span>
+        <span id="era-indicator-text">OVERVIEW / 全時代概要</span>
+      </div>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="ナビゲーションメニューを開閉">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="nav-menu" class="site-nav" aria-label="セクション移動">
+        <a href="#concept">基本概念</a>
+        <a href="#simulator">戦術シミュレーター</a>
+        <a href="#offset-1">第1次 (1950s)</a>
+        <a href="#offset-2">第2次 (1970s–80s)</a>
+        <a href="#offset-3">第3次 (2014–現在)</a>
+        <a href="#comparison">3時代比較</a>
+        <a href="#sources">公式出典</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ヒーローセクション -->
+    <section class="hero" data-era="overview">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="mono-tag">STRATEGIC DEFENSE HISTORY // 1953 – PRESENT</span>
+          </div>
+          <h1 class="hero-title">
+            アメリカ防衛戦略の転換点<br />
+            <span class="gradient-text">オフセット戦略の歴史</span>
+          </h1>
+          <p class="hero-lead">
+            敵の「数の優位」に同じ数で対抗しない。1950年代の<strong>核抑止（第1次）</strong>、1970〜80年代の<strong>精密誘導・ステルス・ISR革命（第2次）</strong>、そして2014年以降の<strong>AI・自律システム・人間-機械協調（第3次）</strong>へ——。
+            技術革新と作戦構想の「質的飛躍」で競争の土俵を塗り替え続けてきた、米国70年の戦略系譜を視覚的に紐解く。
+          </p>
+
+          <div class="hero-mode-switch" role="group" aria-label="背景戦術レイヤー切替">
+            <span class="mode-label">背景戦術ビジュアライザー切替:</span>
+            <div class="mode-buttons">
+              <button type="button" class="hero-mode-btn is-active" data-mode="offset1">
+                <span class="dot dot-amber"></span>1950s 核抑止
+              </button>
+              <button type="button" class="hero-mode-btn" data-mode="offset2">
+                <span class="dot dot-emerald"></span>1970s 精密誘導・ステルス
+              </button>
+              <button type="button" class="hero-mode-btn" data-mode="offset3">
+                <span class="dot dot-cyan"></span>2014– AI自律連携
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#simulator" class="btn btn-primary">
+              <span>戦術シミュレーターを見る</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#offset-1" class="btn btn-ghost">1950年代から順に読む</a>
+          </div>
+
+          <dl class="hero-kpis">
+            <div class="kpi-card">
+              <dt>戦略の系譜</dt>
+              <dd><span class="kpi-num">3</span><span class="kpi-unit">世代</span></dd>
+            </div>
+            <div class="kpi-card">
+              <dt>歴史的スパン</dt>
+              <dd><span class="kpi-num">70+</span><span class="kpi-unit">年 (1953–現在)</span></dd>
+            </div>
+            <div class="kpi-card">
+              <dt>第3次の技術柱</dt>
+              <dd><span class="kpi-num">5</span><span class="kpi-unit">つの中核領域</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="visual-frame visual-frame-hero">
+            <div class="frame-hud-top">
+              <span>FIG.00 // EVOLUTION OF OVERMATCH</span>
+              <span class="hud-live">ARCHIVE ACTIVE</span>
+            </div>
+            <img src="assets/hero-offset.jpg" alt="第1次オフセットの戦略爆撃機から、第2次のステルス機、第3次のAI自律ドローン群と衛星メッシュへと進化するイメージ図" />
+            <div class="scanline" aria-hidden="true"></div>
+            <div class="frame-caption">
+              左から：核抑止（アンバー） → ステルス・精密誘導（エメラルド） → 自律スウォーム＆統合ネットワーク（シアン）
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション1: オフセット戦略とは何か + 戦術シミュレーター -->
+    <section id="concept" class="section section-concept" data-era="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 // CORE CONCEPT</span>
+          <h2 class="section-title">「オフセット戦略（相殺戦略）」とは何か？</h2>
+          <p class="section-subtitle">
+            "Tank-for-tank, soldier-for-soldier"（戦車対戦車・兵士対兵士）の消耗戦を回避し、非対称な優位性で競争のルールそのものを変える長期競争戦略。
+          </p>
+        </div>
+
+        <div class="concept-cards">
+          <article class="glass-card reveal">
+            <div class="card-icon card-icon-amber" aria-hidden="true">⚖️</div>
+            <h3>数的劣勢の「相殺（Offset）」</h3>
+            <p>
+              軍事において相手が兵員数や戦車・ミサイルの物量で圧倒している場合、同じ物量で対抗すれば経済的・人的に破綻する。そこで米国は、自国の強みである科学技術や産業力を投入し、敵の量的優位を無効化（相殺）してきた。
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-icon card-icon-emerald" aria-hidden="true">⚙️</div>
+            <h3>技術 × 作戦構想 × 組織統合</h3>
+            <p>
+              真のオフセット戦略は単なる新兵器の導入にとどまらない。新技術を最大限に活かす「作戦ドクトリン（戦い方）」と「指揮統制・組織改革」を同時に組み合わせることで、競合国が容易に模倣できない複合的優位を生み出す。
+            </p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-icon card-icon-cyan" aria-hidden="true">🔄</div>
+            <h3>優位と対抗のスパイラル</h3>
+            <p>
+              歴史が示す通り、いかなるオフセットも永続しない。競合国が技術を追随・無力化（例：ソ連の核パリティ達成や現代のA2/AD網構築）すると、抑止力は再び侵食され、次の「新たなオフセット」が模索されることになる。
+            </p>
+          </article>
+        </div>
+
+        <!-- インタラクティブ戦術シミュレーター -->
+        <div id="simulator" class="simulator-box reveal">
+          <div class="simulator-header">
+            <div>
+              <span class="mono-tag">INTERACTIVE TACTICAL SIMULATOR</span>
+              <h3 class="simulator-title">視覚で理解する：3つのオフセット戦術メカニズム</h3>
+            </div>
+            <div class="sim-controls-top">
+              <div class="sim-tabs" role="tablist" aria-label="オフセット戦略世代選択">
+                <button type="button" class="sim-tab is-active" data-sim="offset1" role="tab" aria-selected="true">第1次 (1950s)</button>
+                <button type="button" class="sim-tab" data-sim="offset2" role="tab" aria-selected="false">第2次 (1970–80s)</button>
+                <button type="button" class="sim-tab" data-sim="offset3" role="tab" aria-selected="false">第3次 (2014–現在)</button>
+              </div>
+              <div class="sim-playback">
+                <button type="button" id="sim-toggle" class="btn-mini">一時停止</button>
+                <button type="button" id="sim-reset" class="btn-mini btn-mini-outline">リセット</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="simulator-body">
+            <div class="canvas-stage">
+              <canvas id="tactical-canvas" aria-label="オフセット戦略の戦術メカニズムを示すアニメーションキャンバス"></canvas>
+              <div id="sim-status-badge" class="sim-overlay-badge">MODE: 1ST OFFSET // NUCLEAR DETERRENCE</div>
+            </div>
+            <aside class="sim-intel-panel">
+              <div class="intel-block">
+                <span class="intel-label">競合国の優位（課題）</span>
+                <p id="sim-enemy-text" class="intel-value"></p>
+              </div>
+              <div class="intel-block">
+                <span class="intel-label">米国の相殺手段（オフセット）</span>
+                <p id="sim-us-text" class="intel-value"></p>
+              </div>
+              <div class="intel-block intel-log-block">
+                <span class="intel-label">リアルタイム戦術シーケンス</span>
+                <p id="sim-log" class="intel-log"></p>
+              </div>
+              <div class="sim-legend">
+                <span><i class="legend-dot legend-red"></i>敵戦力 / 脅威圏</span>
+                <span><i class="legend-dot legend-blue"></i>米・同盟戦力 / 相殺波</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション2: 第1次オフセット戦略 -->
+    <section id="offset-1" class="section era-section era-1" data-era="offset1">
+      <div class="container">
+        <div class="era-banner reveal">
+          <div class="era-badge era-badge-amber">FIRST OFFSET STRATEGY // 1950s</div>
+          <h2 class="section-title">第1次オフセット戦略：核抑止と「ニュールック」政策</h2>
+          <p class="section-subtitle">
+            冷戦初期、欧州正面におけるソ連の圧倒的な通常戦力を前に、アイゼンハワー政権が打ち出した核兵器による非対称抑止。
+          </p>
+        </div>
+
+        <div class="era-layout">
+          <div class="era-visual-col reveal">
+            <figure class="visual-frame frame-amber">
+              <div class="frame-hud-top">
+                <span>ARCHIVE 01 // NSC 162/2 &amp; NEW LOOK</span>
+                <span>1953 – 1960s</span>
+              </div>
+              <img src="assets/offset-1-coldwar.jpg" alt="1950年代の第1次オフセット戦略：欧州地図上の戦車部隊を抑止する戦略爆撃機と黄金色の抑止レーダー波" />
+              <div class="scanline" aria-hidden="true"></div>
+              <figcaption class="frame-caption">
+                戦略爆撃機（B-52等）と戦術・戦略核兵器による「大量報復」能力が、ワルシャワ条約機構の通常戦力優位を抑止する盾となった。
+              </figcaption>
+            </figure>
+
+            <div class="meta-fact-grid">
+              <div class="fact-item">
+                <span class="fact-label">主導した指導者</span>
+                <span class="fact-val">ドワイト・D・アイゼンハワー大統領<br />ジョン・フォスター・ダレス国務長官</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">公式戦略文書</span>
+                <span class="fact-val">NSC 162/2（1953年10月承認）<br />「ニュールック（New Look）」政策</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">中核ドクトリン</span>
+                <span class="fact-val">大量報復（Massive Retaliation）</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">主要装備・技術</span>
+                <span class="fact-val">戦略核・戦術核兵器、長距離戦略爆撃機、ICBM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="era-story-col">
+            <article class="story-card story-amber reveal">
+              <div class="story-step">STEP 01 // 直面した課題</div>
+              <h3>ソ連の通常戦力における圧倒的「数」の優位</h3>
+              <p>
+                第二次世界大戦後の冷戦初期、ソ連およびワルシャワ条約機構軍は欧州正面に膨大な兵員と戦車師団を配備していた。一方、朝鮮戦争後の米国には、同等の通常戦力を常時維持する財政的余力も政治的許容もなかった。
+              </p>
+            </article>
+
+            <article class="story-card story-amber reveal">
+              <div class="story-step">STEP 02 // オフセットの仕組み</div>
+              <h3>「核の優位」で通常戦力の劣勢を相殺</h3>
+              <p>
+                1953年の国家安全保障会議文書 <strong>NSC 162/2</strong> に基づく「ニュールック」政策では、通常兵力を削減する代わりに、米国が優位に立つ核兵器と長距離投射システム（戦略爆撃機や大陸間弾道ミサイル）を前面に押し出した。敵の侵略に対して「米国が選択する場所と手段で即座に大量報復を行う」と宣言することで、高いコスト効率のまま通常侵攻を抑止した。
+              </p>
+            </article>
+
+            <article class="story-card story-amber reveal">
+              <div class="story-step">STEP 03 // 限界と転換点</div>
+              <h3>ソ連の核パリティ達成による抑止の動揺</h3>
+              <p>
+                1960年代後半から1970年代にかけて、ソ連が大陸間弾道ミサイル（ICBM）や潜水艦発射弾道ミサイル（SLBM）を増強し、米ソ間で戦略核戦力の均衡（パリティ／相互確証破壊：MAD）が成立した。米国本土への核報復を覚悟してまで欧州の限定的な通常紛争に核を使用する脅しは現実味を失い、第1次オフセットは限界を迎えた。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション3: 第2次オフセット戦略 -->
+    <section id="offset-2" class="section era-section era-2" data-era="offset2">
+      <div class="container">
+        <div class="era-banner reveal">
+          <div class="era-badge era-badge-emerald">SECOND OFFSET STRATEGY // 1970s – 1980s</div>
+          <h2 class="section-title">第2次オフセット戦略：精密誘導・ステルス・ISR革命</h2>
+          <p class="section-subtitle">
+            核兵器に頼らず「通常戦力の質」でソ連軍を凌駕する。デジタル技術と精密打撃の統合が、現代戦の姿を根本から変えた。
+          </p>
+        </div>
+
+        <div class="era-layout era-layout-reverse">
+          <div class="era-visual-col reveal">
+            <figure class="visual-frame frame-emerald">
+              <div class="frame-hud-top">
+                <span>ARCHIVE 02 // ASSAULT BREAKER &amp; STEALTH</span>
+                <span>1973 – 1991</span>
+              </div>
+              <img src="assets/offset-2-precision.jpg" alt="1970〜80年代の第2次オフセット戦略：衛星網とデータリンクし地上の機甲縦隊を精密照準するステルス攻撃機" />
+              <div class="scanline" aria-hidden="true"></div>
+              <figcaption class="frame-caption">
+                偵察衛星・広域センサー（ISR）、データリンク、ステルス機（F-117等）、精密誘導兵器を結び、敵の後続部隊を戦場到達前に撃破する構想を確立。
+              </figcaption>
+            </figure>
+
+            <div class="meta-fact-grid">
+              <div class="fact-item">
+                <span class="fact-label">主導した指導者</span>
+                <span class="fact-val">ハロルド・ブラウン国防長官<br />ウィリアム・ペリー国防次官（研究・技術）</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">象徴的研究計画</span>
+                <span class="fact-val">DARPA「長期研究開発計画（LRRDPP）」<br />「アサルト・ブレイカー（Assault Breaker）」</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">作戦ドクトリン</span>
+                <span class="fact-val">エアランド・バトル（AirLand Battle）<br />NATO 後続部隊攻撃（FOFA）</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">主要装備・技術</span>
+                <span class="fact-val">ステルス機、精密誘導兵器（PGM）、GPS、JSTARS/ISR網</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="era-story-col">
+            <article class="story-card story-emerald reveal">
+              <div class="story-step">STEP 01 // 直面した課題</div>
+              <h3>核の傘が揺らぐ中での予算縮小とソ連軍近代化</h3>
+              <p>
+                1970年代、ベトナム戦争後の国防費削減に直面する米国に対し、ソ連は核戦力と並行して通常戦力の近代化を進め、欧州で再び圧倒的な機甲戦力の脅威を突きつけた。「核を使わずに通常兵力で勝利する」新たな道が急務となった。
+              </p>
+            </article>
+
+            <article class="story-card story-emerald reveal">
+              <div class="story-step">STEP 02 // オフセットの仕組み</div>
+              <h3>「探知し、照準し、正確に破壊する」システム統合</h3>
+              <p>
+                カーター政権のハロルド・ブラウン国防長官とウィリアム・ペリー国防次官は、半導体・マイクロプロセッサや情報技術の進歩を軍事へ転換した。DARPAの<strong>アサルト・ブレイカー計画</strong>が実証したように、長距離レーダー・衛星（ISR）、高速通信ネットワーク、ステルス航空機（F-117等）、そして精密誘導兵器（PGM）を一つの「システム・オブ・システムズ」として結合。この成果は1991年の<strong>湾岸戦争</strong>で劇的に証明され、その後約30年続く米軍の圧倒的通常戦力優位を築いた。
+              </p>
+            </article>
+
+            <article class="story-card story-emerald reveal">
+              <div class="story-step">STEP 03 // 限界と転換点</div>
+              <h3>競合国による学習と「A2/AD（接近阻止・領域拒否）」の台頭</h3>
+              <p>
+                湾岸戦争以降の米軍の戦い方を中国やロシアが徹底的に研究した。2000年代から2010年代にかけて、両国は安価かつ長射程の精密誘導ミサイル（対艦弾道ミサイル等）、統合防空網、電子戦、宇宙・サイバー対抗能力からなる <strong>A2/AD（接近阻止・領域拒否）能力</strong> を構築。前進基地や空母打撃群など、第2次オフセット前提の戦力投射が脅かされるようになった。
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション4: 第3次オフセット戦略 -->
+    <section id="offset-3" class="section era-section era-3" data-era="offset3">
+      <div class="container">
+        <div class="era-banner reveal">
+          <div class="era-badge era-badge-cyan">THIRD OFFSET STRATEGY // 2014 – PRESENT</div>
+          <h2 class="section-title">第3次オフセット戦略：AI・自律システム・人間-機械協調</h2>
+          <p class="section-subtitle">
+            2014年11月に公式提唱された新戦略は、AIと自律型無人システムによる「意思決定の優位」を軸に、現代のJADC2やReplicatorへと進化している。
+          </p>
+        </div>
+
+        <div class="era-layout">
+          <div class="era-visual-col reveal">
+            <figure class="visual-frame frame-cyan">
+              <div class="frame-hud-top">
+                <span>ARCHIVE 03 // DII &amp; HUMAN-MACHINE TEAMING</span>
+                <span>2014 – PRESENT</span>
+              </div>
+              <img src="assets/offset-3-ai-autonomy.jpg" alt="第3次オフセット戦略：有人戦闘機・水上艦・衛星・自律ドローン群・無人海中艇がAIメッシュネットワークで連携する様子" />
+              <div class="scanline" aria-hidden="true"></div>
+              <figcaption class="frame-caption">
+                宇宙・空・海・海中・サイバーの全領域で、有人プラットフォームと自律型無人機群がAIネットワークを通じて協調作戦を展開する。
+              </figcaption>
+            </figure>
+
+            <div class="meta-fact-grid">
+              <div class="fact-item">
+                <span class="fact-label">提唱・主導者</span>
+                <span class="fact-val">チャック・ヘーゲル国防長官（2014年提唱）<br />ロバート・ワーク国防副長官（構想・実装主導）</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">公式発表の場</span>
+                <span class="fact-val">2014年11月15日 レーガン国防フォーラム<br />「国防イノベーション・イニシアティブ（DII）」</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">現代への継承指導者</span>
+                <span class="fact-val">キャスリーン・ヒックス国防副長官<br />（Replicatorイニシアティブ主導）</span>
+              </div>
+              <div class="fact-item">
+                <span class="fact-label">中核パラダイム</span>
+                <span class="fact-val">AI、人間-機械協調、JADC2、大量の安価な自律システム</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="era-story-col">
+            <article class="story-card story-cyan reveal">
+              <div class="story-step">STEP 01 // 2014年の転換点</div>
+              <h3>「国防イノベーション・イニシアティブ（DII）」の発足</h3>
+              <p>
+                2014年11月15日、チャック・ヘーゲル国防長官はレーガン国防フォーラムでの基調講演において、厳しさを増す予算制約（強制歳出削減等）と中露による軍事近代化・A2/AD網の拡大に直面する中、将来の戦力投射優位を取り戻す <strong>「第3次オフセット戦略」</strong> の構築を公式に宣言した。
+              </p>
+            </article>
+
+            <article class="story-card story-cyan reveal">
+              <div class="story-step">STEP 02 // 過去2回との決定的違い</div>
+              <h3>商業技術主導の時代における「迅速な適応力」</h3>
+              <p>
+                第1次・第2次では国防総省（DARPA等）が最先端技術を独占・主導できた。しかし21世紀は、AI・ロボティクス・クラウド・量子技術などの革新が民間の商業セクター（シリコンバレー等）から生まれ、競合国にも素早く拡散する。そのためロバート・ワーク副長官は、単一の秘密兵器ではなく<strong>「機械学習と人間-機械の協調による作戦速度・意思決定の優位」</strong>を核心に据えた。
+              </p>
+            </article>
+
+            <article class="story-card story-cyan reveal">
+              <div class="story-step">STEP 03 // 2020年代の実装へ</div>
+              <h3>JADC2 と Replicator（レプリケーター）への昇華</h3>
+              <p>
+                「第3次オフセット」という呼称自体はトランプ政権以降の2018年・2022年国家防衛戦略（NDS）で「大国間競争」「統合抑止」等の表現に統合されたが、その中核思想は現在まさに実戦配備段階に入っている。全領域のセンサーとシューターをAIで結ぶ <strong>JADC2 / CJADC2</strong>、そして2023年にキャスリーン・ヒックス国防副長官が開始した、数千規模の安価で消耗可能な自律型無人システムを迅速配備する <strong>Replicatorイニシアティブ</strong> がその直系である。
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- インタラクティブ図解：第3次オフセット 5つの技術的柱 -->
+        <div class="pillars-panel reveal">
+          <div class="pillars-header">
+            <span class="mono-tag">INTERACTIVE ARCHITECTURE // BOB WORK'S 5 BUILDING BLOCKS</span>
+            <h3>第3次オフセット戦略「5つの技術的柱」インタラクティブ図解</h3>
+            <p>ロバート・ワーク国防副長官が2015年12月のCNAS講演等で提示した5本柱。ノードをクリックまたは選択して詳細を確認できます。</p>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillars-svg-wrap">
+              <svg viewBox="0 0 560 400" class="pillars-svg" role="img" aria-label="第3次オフセット戦略の5つの技術的柱を示すネットワーク図">
+                <defs>
+                  <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- 背景ガイドリング -->
+                <circle cx="280" cy="200" r="145" fill="none" stroke="rgba(148,163,184,0.16)" stroke-dasharray="4 6" />
+                <circle cx="280" cy="200" r="90" fill="url(#coreGlow)" />
+
+                <!-- 接続線（中心 280,200 へ） -->
+                <line class="pillar-line is-active" data-pillar="0" x1="280" y1="200" x2="280" y2="55" />
+                <line class="pillar-line" data-pillar="1" x1="280" y1="200" x2="445" y2="135" />
+                <line class="pillar-line" data-pillar="2" x1="280" y1="200" x2="385" y2="330" />
+                <line class="pillar-line" data-pillar="3" x1="280" y1="200" x2="175" y2="330" />
+                <line class="pillar-line" data-pillar="4" x1="280" y1="200" x2="115" y2="135" />
+
+                <!-- 中心ハブ -->
+                <g class="pillar-hub">
+                  <circle cx="280" cy="200" r="56" fill="#0b1529" stroke="#38bdf8" stroke-width="2" />
+                  <text x="280" y="194" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">意思決定・</text>
+                  <text x="280" y="213" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">作戦優位</text>
+                </g>
+
+                <!-- 5つのノード -->
+                <g class="pillar-node is-active" data-pillar="0" tabindex="0" role="button" aria-label="1. 自律型深層学習システム">
+                  <circle cx="280" cy="55" r="32" />
+                  <text x="280" y="51" text-anchor="middle" class="node-num">01</text>
+                  <text x="280" y="67" text-anchor="middle" class="node-short">AI深層学習</text>
+                </g>
+                <g class="pillar-node" data-pillar="1" tabindex="0" role="button" aria-label="2. 人間-機械コラボレーション">
+                  <circle cx="445" cy="135" r="32" />
+                  <text x="445" y="131" text-anchor="middle" class="node-num">02</text>
+                  <text x="445" y="147" text-anchor="middle" class="node-short">認知協調</text>
+                </g>
+                <g class="pillar-node" data-pillar="2" tabindex="0" role="button" aria-label="3. 人間支援作戦">
+                  <circle cx="385" cy="330" r="32" />
+                  <text x="385" y="326" text-anchor="middle" class="node-num">03</text>
+                  <text x="385" y="342" text-anchor="middle" class="node-short">人間支援</text>
+                </g>
+                <g class="pillar-node" data-pillar="3" tabindex="0" role="button" aria-label="4. 高度な人間-機械戦闘チーミング">
+                  <circle cx="175" cy="330" r="32" />
+                  <text x="175" y="326" text-anchor="middle" class="node-num">04</text>
+                  <text x="175" y="342" text-anchor="middle" class="node-short">戦闘チーミング</text>
+                </g>
+                <g class="pillar-node" data-pillar="4" tabindex="0" role="button" aria-label="5. ネットワーク対応自律兵器">
+                  <circle cx="115" cy="135" r="32" />
+                  <text x="115" y="131" text-anchor="middle" class="node-num">05</text>
+                  <text x="115" y="147" text-anchor="middle" class="node-short">自律兵器網</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="pillar-detail-card">
+              <div class="pillar-pills" role="tablist" aria-label="5つの柱クイック選択">
+                <button type="button" class="pillar-pill is-active" data-pillar="0">01 AI学習</button>
+                <button type="button" class="pillar-pill" data-pillar="1">02 認知協調</button>
+                <button type="button" class="pillar-pill" data-pillar="2">03 人間支援</button>
+                <button type="button" class="pillar-pill" data-pillar="3">04 戦闘チーミング</button>
+                <button type="button" class="pillar-pill" data-pillar="4">05 自律兵器網</button>
+              </div>
+              <span id="pillar-badge" class="mono-tag">PILLAR 01 // AUTONOMOUS LEARNING SYSTEMS</span>
+              <h4 id="pillar-title" class="pillar-title">1. 自律型深層学習システム</h4>
+              <p id="pillar-en" class="pillar-en">Autonomous Deep Learning Systems</p>
+              <p id="pillar-desc" class="pillar-desc">
+                膨大なセンサー情報・ISRデータをAIがリアルタイムで解析し、兆候・警告（I&amp;W）の察知やグレーゾーン事態のパターン認識を高速化する。人間の認知限界を超える速度でミサイル防衛やサイバー対処を補助する基盤。
+              </p>
+              <div class="pillar-example-box">
+                <span class="example-label">代表例・運用イメージ</span>
+                <p id="pillar-examples">広域ISR画像の自動異常検知、サイバー攻撃の自律遮断、Project Maven等のAI画像解析</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2014年〜現在 進化タイムライン -->
+        <div class="timeline-wrap reveal">
+          <div class="timeline-head">
+            <span class="mono-tag">2014 – PRESENT EVOLUTION</span>
+            <h3>第3次オフセット構想から現代の実装プログラムへ</h3>
+          </div>
+          <div class="timeline-track">
+            <div class="tl-item">
+              <span class="tl-year">2014.11</span>
+              <h4>DII・第3次オフセット提唱</h4>
+              <p>ヘーゲル国防長官がレーガン国防フォーラムでDIIを発表。ワーク副長官が「第3次オフセット戦略」の理論と予算化を牽引。</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">2015–2016</span>
+              <h4>DIUx（現DIU）設立</h4>
+              <p>国防イノベーション・ユニットをシリコンバレー等に設立し、民間スタートアップのAI・商業技術を迅速に軍事取り込み。</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">2018</span>
+              <h4>米国防戦略（2018 NDS）</h4>
+              <p>対テロ戦から「中露との大国間競争」へ正式に転換。極超音速、AI、自律技術、宇宙・サイバーへの投資を継続。</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">2020–2022</span>
+              <h4>JADC2 と「統合抑止」</h4>
+              <p>2022年NDSで同盟国連携を含む統合抑止を掲げ、全領域のセンサーとシューターをAIで結合するCJADC2を推進。</p>
+            </div>
+            <div class="tl-item">
+              <span class="tl-year">2023–現在</span>
+              <h4>Replicator イニシアティブ</h4>
+              <p>ヒックス国防副長官が主導。数千規模の全領域・消耗可能な自律型無人機群を迅速配備（Replicator 2では対UAS防衛へ展開）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション5: 3つのオフセット戦略 視覚比較ダッシュボード -->
+    <section id="comparison" class="section section-compare" data-era="compare">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 // COMPARATIVE ANALYSIS</span>
+          <h2 class="section-title">3つのオフセット戦略 比較ダッシュボード</h2>
+          <p class="section-subtitle">
+            5つの戦略特性軸における各時代のプロファイルと、歴史的要素の横断比較。
+          </p>
+        </div>
+
+        <div class="radar-panel reveal">
+          <div class="radar-controls">
+            <h3>戦略特性レーダーチャート（重ね合わせ比較）</h3>
+            <p class="radar-note">各世代のチェックを切り替えて、戦力の重点が「核」から「精密・情報」、そして「AI・自律・民間連携」へどう移行したかを視覚的に比較できます。</p>
+            <div class="radar-toggles">
+              <label class="toggle-chip chip-amber">
+                <input type="checkbox" class="radar-toggle" data-era="offset1" checked />
+                <span class="chip-swatch"></span>第1次 (1950s: 核抑止)
+              </label>
+              <label class="toggle-chip chip-emerald">
+                <input type="checkbox" class="radar-toggle" data-era="offset2" checked />
+                <span class="chip-swatch"></span>第2次 (1970–80s: 精密・ステルス)
+              </label>
+              <label class="toggle-chip chip-cyan">
+                <input type="checkbox" class="radar-toggle" data-era="offset3" checked />
+                <span class="chip-swatch"></span>第3次 (2014–現在: AI・自律)
+              </label>
+            </div>
+            <div class="radar-insight">
+              <strong>読み解きポイント：</strong>
+              第1次は「核戦力依存度」へ極端に振り切る戦略であったのに対し、第2次は「精密打撃」「ネットワーク・ISR」を急伸させ非核で抑止を実現。第3次はさらに「AI・自律システム」と「民間技術・迅速調達」へ軸足を広げ、全領域での意思決定速度を競っている。
+            </div>
+          </div>
+
+          <div class="radar-svg-wrap">
+            <svg id="radar-chart" viewBox="0 0 460 400" role="img" aria-label="第1次・第2次・第3次オフセット戦略の5軸レーダーチャート"></svg>
+          </div>
+        </div>
+
+        <!-- 比較テーブル -->
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>比較項目</th>
+                <th class="col-amber">第1次オフセット (1950s)</th>
+                <th class="col-emerald">第2次オフセット (1970–80s)</th>
+                <th class="col-cyan">第3次オフセット (2014–現在)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>戦略環境と脅威</th>
+                <td>ソ連・ワルシャワ条約機構の欧州における圧倒的な通常戦力（兵員・戦車数）</td>
+                <td>ソ連の核パリティ達成＋通常戦力近代化、ベトナム戦争後の国防費縮小</td>
+                <td>中露のA2/AD（接近阻止・領域拒否）網、宇宙・サイバー脅威、商業技術の急速拡散</td>
+              </tr>
+              <tr>
+                <th>主導者・重要文書</th>
+                <td>アイゼンハワー大統領、ダレス国務長官 / <code>NSC 162/2</code>（ニュールック政策）</td>
+                <td>ブラウン国防長官、ペリー国防次官 / LRRDPP、アサルト・ブレイカー計画</td>
+                <td>ヘーゲル国防長官、ワーク副長官（DII）→ ヒックス副長官（Replicator等）</td>
+              </tr>
+              <tr>
+                <th>中核テクノロジー</th>
+                <td>戦略核・戦術核兵器、長距離戦略爆撃機（B-52等）、ICBM</td>
+                <td>精密誘導兵器（PGM）、ステルス技術、GPS、広域ISR・戦術データリンク</td>
+                <td>AI・深層学習、自律型無人システム、人間-機械協調、極超音速・海中戦</td>
+              </tr>
+              <tr>
+                <th>作戦ドクトリン</th>
+                <td>大量報復（Massive Retaliation）による全面核抑止</td>
+                <td>エアランド・バトル（AirLand Battle）、NATO 後続部隊攻撃（FOFA）</td>
+                <td>人間-機械戦闘チーミング、JADC2（統合全領域指揮統制）、統合抑止</td>
+              </tr>
+              <tr>
+                <th>実績・現代の継承</th>
+                <td>1950〜60年代の通常戦力均衡を経済的に維持（核パリティで終焉）</td>
+                <td>1991年湾岸戦争で圧勝し、約30年間の通常戦力優位を確立</td>
+                <td>DIU、Project Maven、CJADC2、Replicator（数千機の自律無人機配備）へ実装中</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- セクション6: 公式・公的参考文献 -->
+    <section id="sources" class="section section-sources" data-era="sources">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 // OFFICIAL &amp; INSTITUTIONAL SOURCES</span>
+          <h2 class="section-title">参照した公式・公的機関資料</h2>
+          <p class="section-subtitle">
+            本サイトの歴史記述および用語定義は、以下の日米防衛当局および主要な安全保障研究機関の公開資料を参照して構成しています。
+          </p>
+        </div>
+
+        <div class="sources-grid">
+          <a class="source-card reveal" href="https://www.defense.gov/News/Speeches/Speech/Article/400557/reagan-national-defense-forum-keynote/" target="_blank" rel="noopener noreferrer">
+            <div class="source-org">U.S. Department of Defense (DoD)</div>
+            <h3>チャック・ヘーゲル国防長官 レーガン国防フォーラム基調講演（2014年11月15日）</h3>
+            <p>「国防イノベーション・イニシアティブ（DII）」および「第3次オフセット戦略」の公式提唱演説。第1次・第2次の歴史的文脈も明示。</p>
+            <span class="source-link">defense.gov 公式演説アーカイブ ↗</span>
+          </a>
+
+          <a class="source-card reveal" href="https://www.defense.gov/" target="_blank" rel="noopener noreferrer">
+            <div class="source-org">U.S. Department of Defense (DoD)</div>
+            <h3>米国防総省：JADC2 / Replicator / 国家防衛戦略（NDS）公式発表</h3>
+            <p>ロバート・ワーク副長官による第3次オフセット構想から、現代のJADC2・キャスリーン・ヒックス副長官のReplicator発表までの一次情報。</p>
+            <span class="source-link">defense.gov 公式サイト ↗</span>
+          </a>
+
+          <a class="source-card reveal" href="https://www.mod.go.jp/" target="_blank" rel="noopener noreferrer">
+            <div class="source-org">防衛省（Ministry of Defense of Japan）</div>
+            <h3>防衛白書・米国防衛戦略関連資料</h3>
+            <p>日本の防衛白書等における米国の「第3次（第3の）相殺戦略（オフセット戦略）」、A2/AD対処、日米同盟への影響に関する公的解説。</p>
+            <span class="source-link">mod.go.jp 防衛省公式サイト ↗</span>
+          </a>
+
+          <a class="source-card reveal" href="https://www.nids.mod.go.jp/" target="_blank" rel="noopener noreferrer">
+            <div class="source-org">防衛省防衛研究所（NIDS）</div>
+            <h3>東アジア戦略概観・安全保障研究レポート</h3>
+            <p>第1次・第2次・第3次オフセット戦略の比較分析や、米中軍事技術競争・自律システムをめぐる専門研究資料。</p>
+            <span class="source-link">nids.mod.go.jp 防衛研究所公式サイト ↗</span>
+          </a>
+
+          <a class="source-card reveal" href="https://csbaonline.org/" target="_blank" rel="noopener noreferrer">
+            <div class="source-org">戦略予算評価センター（CSBA）</div>
+            <h3>Toward a New Offset Strategy 等の戦略研究報告</h3>
+            <p>2014年の第3次オフセット戦略提唱に理論的影響を与えたロバート・マルティネージらの研究報告をはじめとする長期競争戦略分析。</p>
+            <span class="source-link">csbaonline.org 公式サイト ↗</span>
+          </a>
+
+          <a class="source-card reveal" href="https://www.rand.org/" target="_blank" rel="noopener noreferrer">
+            <div class="source-org">RAND研究所 / 米議会調査局（CRS）</div>
+            <h3>冷戦期オフセット史と現代防衛イノベーション分析</h3>
+            <p>RANDによる第1次・第2次オフセットの歴史的検証および組織改革研究。米議会向けには <span class="inline-url">crsreports.congress.gov</span> にて関連報告書が公開。</p>
+            <span class="source-link">rand.org 公式サイト ↗</span>
+          </a>
+        </div>
+        <div class="crs-note reveal">
+          <span>補足参考リンク：米議会調査局（Congressional Research Service）の公開レポートは </span>
+          <a href="https://crsreports.congress.gov/" target="_blank" rel="noopener noreferrer">crsreports.congress.gov ↗</a>
+          <span> にて閲覧可能です。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>U.S. OFFSET STRATEGY ARCHIVE</strong> — 米国防衛戦略「オフセット戦略」の歴史解説サイト
+      </div>
+      <div class="footer-meta">
+        1950s First Offset / 1970s–80s Second Offset / 2014–Present Third Offset
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
